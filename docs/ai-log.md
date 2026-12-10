@@ -59,3 +59,22 @@
 **What AI raised:** Price sorting suits automation since both directions can be tested with documented API parameters.
 
 **What AI got wrong or missed:** First recommended two scenarios without showing all six, then suggested marking the rest "No" without my agreement. Once I gave it the GitHub link, it reviewed the real scenarios. I selected TS-005 (filter by category, UI) and TS-009 (sort by price, API), and had it account for all nine, including why TS-001 and TS-003 were excluded.
+
+# AI Log — Day 19
+
+I used AI to help me develop a deeper understanding of the syntax, methods and logic used in my tests.
+
+**Prompts used (summary):** Step-by-step code implementation, syntax explanations and failure diagnosis.
+
+**Why I asked:** To understand how and why each block of code works.
+
+## Concepts reviewed and understood
+
+| Code or block                          | My understanding                                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `toHaveText(/\S/)`                     | Waits until the product name contains at least one non-whitespace character.                        |
+| Product catalogue precondition         | Verifies that the catalogue is accessible and contains products before testing search or filtering. |
+| `categoriesResponse.json()`            | Parses the JSON response body into a JavaScript value.                                              |
+| `categories.find()`                    | Returns the first category object whose name matches the specified category.                        |
+| `params: { by_category: category.id }` | Sends the dynamically retrieved category ID as a query parameter.                                   |
+| `page.waitForResponse()`               | Waits for the relevant API response before proceeding with the assertions.                          |
