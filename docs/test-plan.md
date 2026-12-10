@@ -4,6 +4,8 @@ This test plan covers Toolshop Release 2.4, an update to how shoppers find produ
 
 Testing will be conducted on the live Toolshop site and its API because the release candidate is not available.
 
+> **Note:** Bold text in the tables indicates changes made following the review of the Product Owner's answers on Day 19.
+
 ## 1. Scope
 
 | Feature                                        | What will be tested                                                                                |
@@ -28,66 +30,70 @@ Brand and eco-friendly filtering are excluded because they are not explicitly in
 
 ## 3. Assumptions
 
-These assumptions will be reviewed against the Product Owner's answers on Day 19.
-
-| Area                   | Assumption                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Search                 | Search supports both full and partial product names                                                                 |
-| Search                 | The minimum search term length is two characters                                                                    |
-| Search                 | Search is case-insensitive                                                                                          |
-| Search                 | Leading and trailing spaces are ignored                                                                             |
-| Search                 | Partial product names containing multiple words are supported                                                       |
-| Search                 | Clicking Search with an empty search field displays a validation message                                            |
-| Search                 | Out-of-stock products appear in search results with their availability indicated                                    |
-| Search                 | The search term, product count and a clear message are displayed when no matching products are found                |
-| Search and filters     | Clicking the X button clears only the search term and retains applied filters                                       |
-| Filter by category     | Multiple categories can be selected at the same time                                                                |
-| Filter by category     | Products matching any selected category are returned                                                                |
-| Filter by category     | Categories with no matching products remain available as filter options                                             |
-| Filter by category     | A product can belong to more than one relevant category                                                             |
-| Filter by price range  | The minimum price is $0 and the maximum is the highest product price in the catalogue                               |
-| Filter by price range  | Products priced exactly at the selected minimum or maximum are included                                             |
-| Filter by price range  | The minimum and maximum prices can be the same                                                                      |
-| Filter by price range  | Product results update automatically when the price range slider is adjusted                                        |
-| Sort by name           | Products can be sorted in alphabetical and reverse alphabetical order                                               |
-| Sort by price          | Products can be sorted from lowest to highest and highest to lowest price                                           |
-| Sort by price          | Products with identical prices are sorted alphabetically by product name                                            |
-| Sorting and pagination | Changing the sort order resets pagination to the first page                                                         |
-| Combined functionality | Search, filters and sorting work together while retaining applied selections                                        |
-| Data quality           | Products with placeholder names and images that do not accurately represent them are not visible to shoppers        |
-| Data quality           | Test brands and test products are not visible to shoppers                                                           |
-| Performance            | Product results are returned within three seconds under normal conditions                                           |
-| Error handling         | A clear error message is displayed when an API request fails or times out                                           |
-| Error handling         | Shoppers can retry after an error                                                                                   |
-| Test environment       | Catalogue data may change during testing, so tests retrieve data dynamically rather than relying on a fixed dataset |
+| Area                     | Assumption / Confirmed requirement                                                                                  | Source                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Search                   | Search supports both full and partial product names, anywhere in the name                                           | Product Owner's answers |
+| Search                   | The minimum search term length is two characters                                                                    | Assumption              |
+| Search                   | Search is case-insensitive                                                                                          | Product Owner's answers |
+| Search                   | Leading and trailing spaces are ignored                                                                             | Product Owner's answers |
+| Search                   | Partial product names containing multiple words are supported                                                       | Assumption              |
+| Search                   | An empty search shows the full catalogue                                                                            | Product Owner's answers |
+| Search                   | Out-of-stock products appear in search results with their availability indicated                                    | Assumption              |
+| Search                   | A clear message is displayed when no matching products are found, never a blank page                                | Product Owner's answers |
+| Search                   | The search term and product count are displayed when no matching products are found                                 | Assumption              |
+| Search                   | Special characters are treated as plain text and must never break the page                                          | Product Owner's answers |
+| Search                   | No specific maximum search length is required for this release                                                      | Assumption              |
+| Search and filters       | Clicking the X button clears only the search term and retains applied filters                                       | Assumption              |
+| Filter by category       | Multiple categories can be selected at the same time                                                                | Assumption              |
+| Filter by category       | Products matching any selected category are returned                                                                | Assumption              |
+| Filter by category       | Categories with no matching products remain available as filter options                                             | Assumption              |
+| Filter by category       | A product can belong to more than one relevant category                                                             | Assumption              |
+| Filter by price range    | The minimum price is $0 and the maximum is the highest product price in the catalogue                               | Assumption              |
+| Filter by price range    | Products priced exactly at the selected minimum or maximum are included                                             | Product Owner's answers |
+| Filter by price range    | The minimum and maximum prices can be the same                                                                      | Assumption              |
+| Filter by price range    | Product results update automatically when the price range slider is adjusted                                        | Assumption              |
+| Sort by name             | Products can be sorted in alphabetical and reverse alphabetical order                                               | Assumption              |
+| Sort by price            | Products can be sorted from lowest to highest and highest to lowest price                                           | Assumption              |
+| Sort by price            | Products with identical prices are sorted alphabetically by product name                                            | Assumption              |
+| Sorting                  | Sorting applies to all results, not only the visible page                                                           | Product Owner's answers |
+| Sorting and pagination   | Changing the sort order resets pagination to the first page                                                         | Assumption              |
+| Combined functionality   | Search, category and price filters can be combined and all apply together                                           | Product Owner's answers |
+| Combined functionality   | Sorting retains applied search and filter selections                                                                | Assumption              |
+| Data quality             | Products with placeholder names and images that do not accurately represent them are not visible to shoppers        | Assumption              |
+| Data quality             | Test brands and test products are not visible to shoppers                                                           | Assumption              |
+| Performance              | Product results are returned within about 2 seconds under normal conditions                                         | Product Owner's answers |
+| Error handling           | A clear error message is displayed when an API request fails or times out                                           | Assumption              |
+| Error handling           | Shoppers can retry after an error                                                                                   | Assumption              |
+| Test environment         | Catalogue data may change during testing, so tests retrieve data dynamically rather than relying on a fixed dataset | Assumption              |
+| Mobile and accessibility | Mobile and accessibility testing are outside the scope of this release's testing                                    | Assumption              |
 
 ## 4. Risks
 
-| Risk                                                                | Likelihood | Impact | Why                                                                                                                                   |
-| ------------------------------------------------------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Relevant products may not appear in search results                  | High       | High   | The UI and API behaved differently for the same search term, which could lead to lost sales if shoppers cannot find relevant products |
-| Products may appear under unrelated categories                      | High       | High   | Unexpected products appeared under the Hammer category, which could mislead shoppers                                                  |
-| Product names and images may not accurately represent the products  | High       | High   | Unfamiliar product names and identical images were observed, which could mislead shoppers                                             |
-| Search, filtering or sorting may take too long or fail to load      | High       | High   | API requests failed or timed out during exploration, which may cause shoppers to leave the website                                    |
-| Category filters may return inconsistent results                    | Medium     | High   | Category filters returned different results on separate attempts, which may cause shoppers to miss available products                 |
-| API failures may leave the interface loading without clear feedback | High       | Medium | The interface continued loading without clear feedback to shoppers                                                                    |
-| Displayed products may not match the selected page after sorting    | Medium     | Medium | The displayed products did not match the selected page after changing the name sort order                                             |
-| Products outside the selected price range may be displayed          | Low        | High   | Price filtering worked correctly during exploration, but incorrect filtering could affect purchasing decisions                        |
-| Search may produce no visible change or feedback                    | High       | Low    | No visible feedback was observed for short search terms, although shoppers can try another term                                       |
-| Products may be displayed in an incorrect price order               | Low        | Medium | Price sorting worked correctly in both directions during exploration, but incorrect sorting could affect price comparisons            |
+| Risk                                                                                                          | Likelihood | Impact | Why                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Relevant products may not appear in search results                                                            | High       | High   | The UI and API behaved differently for the same search term, which could lead to lost sales if shoppers cannot find relevant products |
+| Products may appear under unrelated categories                                                                | High       | High   | Unexpected products appeared under the Hammer category, which could mislead shoppers                                                  |
+| Product names and images may not accurately represent the products                                            | High       | High   | Unfamiliar product names and identical images were observed, which could mislead shoppers                                             |
+| **Search, filtering or sorting may take longer than about 2 seconds under normal conditions or fail to load** | High       | High   | API requests failed or timed out during exploration, which may cause shoppers to leave the website                                    |
+| Category filters may return inconsistent results                                                              | Medium     | High   | Category filters returned different results on separate attempts, which may cause shoppers to miss available products                 |
+| API failures may leave the interface loading without clear feedback                                           | High       | Medium | The interface continued loading without clear feedback to shoppers                                                                    |
+| Displayed products may not match the selected page after sorting                                              | Medium     | Medium | The displayed products did not match the selected page after changing the name sort order                                             |
+| Products outside the selected price range may be displayed                                                    | Low        | High   | Price filtering worked correctly during exploration, but incorrect filtering could affect purchasing decisions                        |
+| Search may produce no visible change or feedback                                                              | High       | Low    | No visible feedback was observed for short search terms, although shoppers can try another term                                       |
+| Products may be displayed in an incorrect price order                                                         | Low        | Medium | Price sorting worked correctly in both directions during exploration, but incorrect sorting could affect price comparisons            |
 
 ## 5. Scenarios
 
 | ID     | Scenario                                                       | Steps                                                                                                                | Expected result                                                                                                      | Source of expected result                                | UI or API | Automate? |
 | ------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------- | --------- |
 | TS-001 | Search using an existing product name                          | Identify an existing product, enter its full name and click Search                                                   | The matching product appears in the search results                                                                   | Product brief                                            | UI        | Yes       |
-| TS-002 | Search using a partial product name                            | Enter part of an existing product's name and click Search                                                            | Products containing the search term are returned                                                                     | Assumption: Full and partial product names are supported | UI        | Yes       |
+| TS-002 | Search using a partial product name                            | Enter part of an existing product's name and click Search                                                            | **Products containing the search term anywhere in their names are returned**                                         | **Product Owner's answers**                              | UI        | Yes       |
 | TS-003 | Search using a non-existent product name                       | Send a GET request to `/products/search` with a non-existent product name as `q`                                     | No matching products are returned                                                                                    | Assumption: No matching products                         | API       | Yes       |
 | TS-004 | Search using the minimum number of characters                  | Enter two characters from an existing product's name and click Search                                                | Products matching the search term are returned                                                                       | Assumption: Minimum search term length is two characters | UI        | No        |
 | TS-005 | Filter products by category                                    | Select a category and inspect the returned products                                                                  | All returned products belong to the selected category                                                                | Product brief                                            | UI        | Yes       |
-| TS-006 | Verify product results load within an acceptable response time | Perform a search, apply a filter and change the sort order, measuring each response time                             | Results load successfully within three seconds of each action                                                        | Assumption: Performance                                  | UI        | No        |
+| TS-006 | Verify product results load within an acceptable response time | Perform a search, apply a filter and change the sort order, measuring each response time                             | **Results load successfully within about 2 seconds of each action under normal conditions**                          | **Product Owner's answers**                              | UI        | No        |
 | TS-007 | Change the name sort order while on the last page              | Navigate to the last page and change the name sort order                                                             | Pagination resets to the first page and displays the corresponding products in the selected order                    | Assumption: Sorting and pagination                       | UI        | No        |
-| TS-008 | Filter products using minimum and maximum prices               | Identify existing product prices and send a GET request to `/products` using those prices as the minimum and maximum | Returned products fall within the selected price range, including products priced exactly at the minimum and maximum | Assumption: Minimum and maximum prices are included      | API       | Yes       |
+| TS-008 | Filter products using minimum and maximum prices               | Identify existing product prices and send a GET request to `/products` using those prices as the minimum and maximum | Returned products fall within the selected price range, including products priced exactly at the minimum and maximum | **Product Owner's answers**                              | API       | Yes       |
 | TS-009 | Sort products by price in both directions                      | Send GET requests to `/products` using `sort=price,asc` and `sort=price,desc`                                        | Products are returned from lowest to highest and highest to lowest price respectively                                | Product brief and API documentation                      | API       | Yes       |
 
 ## 6. Test data and environment
