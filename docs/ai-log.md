@@ -35,3 +35,11 @@ I used AI to help me develop a deeper understanding of the syntax, methods and l
 | `categories.find()`                    | Returns the first category object whose name matches the specified category.                        |
 | `params: { by_category: category.id }` | Sends the dynamically retrieved category ID as a query parameter.                                   |
 | `page.waitForResponse()`               | Waits for the relevant API response before proceeding with the assertions.                          |
+
+## Day 20
+
+I used AI to assist with refining the test scenarios table in my test plan to accurately reflect the final state of my testing.
+
+**Prompts used (summary):** Reviewing the table structure, distinguishing between automated, manual and skipped scenarios, and refining the wording of the execution types and results.
+
+**Why I asked:** To ensure consistency between the planned test scenarios and their actual execution, clearly communicate testing limitations, and avoid misrepresenting the extent of my test coverage.
