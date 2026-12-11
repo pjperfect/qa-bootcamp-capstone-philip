@@ -1,71 +1,41 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp Capstone — Product Discovery
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+## How to run the tests
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+Clone the repository, open its directory and copy
+`.env.example` to `.env`.
 
-There are no tests in this repo. You will write them during the week.
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
 
-## Prerequisites
+## Automated coverage
 
-Install these before you start:
+- TS-001: Search using an existing product name.
+- TS-002: Search using a partial product name.
+- TS-003: Search using a non-existent product name.
+- TS-005: Filter products by category.
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+## Tested by hand (not automated)
 
-## Setup
+- TS-008: Filter products by price range — PASS.
+- TS-009: Sort products by price in both directions — PASS.
+  Only the first page of each direction was verified.
 
-Run these steps in order from a terminal.
+## Not covered
 
-1. Clone the repo and open the folder:
+- TS-004: Minimum search term length.
+- TS-006: Product response times.
+- TS-007: Sorting while on the last page.
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+## Known defects and expected failures
 
-2. Install the dependencies:
+No known defects or expected failures were identified
+within the tested scope.
 
-   ```bash
-   npm install
-   ```
+## Documentation
 
-3. Install the Chromium browser for Playwright:
-
-   ```bash
-   npx playwright install chromium
-   ```
-
-4. Copy `.env.example` to `.env`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
-
-5. Check that your setup works:
-
-   ```bash
-   npm run check
-   ```
-
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
-
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
-
-## Folders
-
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
-
-## Scripts
-
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+- [Test plan](docs/test-plan.md)
+- [Defect report](docs/defects.md)

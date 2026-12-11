@@ -1,4 +1,6 @@
-# AI Log — Day 18
+# AI Log
+
+## Day 18
 
 I primarily used AI for clarification, reviewing my understanding of the curriculum requirements and refining the wording of my documentation.
 
@@ -15,7 +17,7 @@ I primarily used AI for clarification, reviewing my understanding of the curricu
 - Distinguishing test scenarios from acceptance criteria.
 - Understanding the criteria for selecting scenarios for automation.
 
-# AI Log — Day 19
+## Day 19
 
 I used AI to help me develop a deeper understanding of the syntax, methods and logic used in my tests.
 
