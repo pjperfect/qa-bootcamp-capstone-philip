@@ -16,20 +16,34 @@ test('TS-005: Filter products by category', async ({ request }) => {
   expect(categories.length).toBeGreaterThan(0);
 
   const category = categories.find(
-    (category: { name: string }) => category.name === "Hammer"
+    (category: { id: string }) =>
+      category.id === productsBody.data[0].category.id
   );
+
   expect(category).toBeDefined();
 
-  const response = await request.get(`${BASE_URL}/products`, {
-    params: { by_category: category.id },
-  });
-  expect(response.status()).toBe(200);
+  let page = 1;
+  let lastPage = 1;
 
-  const body = await response.json();
-  expect(body.total).toBeGreaterThan(0);
-  expect(body.data.length).toBeGreaterThan(0);
+  do {
+    const response = await request.get(`${BASE_URL}/products`, {
+      params: {
+        by_category: category.id,
+        page: page,
+      },
+    });
 
-  for (const product of body.data) {
-    expect(product.category.id).toBe(category.id);
-  }
+    expect(response.status()).toBe(200);
+
+    const body = await response.json();
+    expect(body.total).toBeGreaterThan(0);
+    expect(body.data.length).toBeGreaterThan(0);
+
+    for (const product of body.data) {
+      expect(product.category.id).toBe(category.id);
+    }
+
+    lastPage = body.last_page;
+    page++;
+  } while (page <= lastPage);
 });

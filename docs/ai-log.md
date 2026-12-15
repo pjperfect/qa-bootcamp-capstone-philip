@@ -43,3 +43,5 @@ I used AI to assist with refining the test scenarios table in my test plan to ac
 **Prompts used (summary):** Reviewing the table structure, distinguishing between automated, manual and skipped scenarios, and refining the wording of the execution types and results.
 
 **Why I asked:** To ensure consistency between the planned test scenarios and their actual execution, clearly communicate testing limitations, and avoid misrepresenting the extent of my test coverage.
+
+**One thing AI got wrong:** AI initially suggested that all Day 18 exploratory observations could be treated as defects. However, the two-character search discrepancy requires clarification of the minimum supported search length before it can be classified as a confirmed defect.

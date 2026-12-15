@@ -5,12 +5,22 @@ export class SearchPage {
   readonly searchButton: Locator;
   readonly searchInputField: Locator;
   readonly productNames: Locator;
+  readonly noResultsMessage: Locator;
+  readonly searchResultCount: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.searchButton = page.getByRole('button', { name: 'Search', exact: true });
-    this.searchInputField = page.getByRole('textbox', { name: 'Search', exact: true });
+    this.searchButton = page.getByRole('button', {
+      name: 'Search',
+      exact: true,
+    });
+    this.searchInputField = page.getByRole('textbox', {
+      name: 'Search',
+      exact: true,
+    });
     this.productNames = page.getByRole('heading', { level: 5 });
+    this.noResultsMessage = page.locator('[data-test="no-results"]');
+    this.searchResultCount = page.getByTestId('search-result-count');
   }
 
   async goto() {
